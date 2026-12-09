@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:MobileApp.ViewModels"
+    xmlns:services="clr-namespace:MobileApp.Services"
+    x:Class="MobileApp.Views.MainPage2"
+    Title="Check Ratings by Location"
+    x:DataType="vm:MainPage2ViewModel">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Check Ratings"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10"/>
+            <Label Text="Latitude" />
+            <Entry Text="{Binding Latitude}" Placeholder="Enter Latitude" />
+
+            <Label Text="Longitude" />
+            <Entry Text="{Binding Longitude}"  Placeholder="Enter Longitude" />
+
+            <Label Text="Longitude" />
+            <Entry Text="{Binding Radius}"  Placeholder="Enter Radius" />
+
+            <Button Text="Search"
+                    Command="{Binding GetNearbyInfos}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}" />
+
+            <CollectionView ItemsSource="{Binding Places}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="services:DTOPlaces">
+                        <Frame Padding="10" Margin="5" BackgroundColor="#f0f0f0">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18"/>
+                                <Label Text="{Binding Address}" FontSize="14"/>
+                                <Label>
+                                    <Label.Text>
+                                        <Binding Path="Category" StringFormat="Kategorie: {0}" />
+                                    </Label.Text>
+                                </Label>
+
+                                <Label>
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="Bewertung: {0} ({1} Stimmen)">
+                                            <Binding Path="Rating" />
+                                            <Binding Path="TotalRatings" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:MobileApp.Views"
+             x:Class="MobileApp.Views.TabPage"
+             Title="NearbyInfo">
+    <StackLayout VerticalOptions="FillAndExpand" Spacing="0">
+        <Grid ColumnDefinitions="*,*" BackgroundColor="LightGray" HeightRequest="80">
+            <Button Text="Av. Rating" Clicked="OnMainPageClicked"
+                    Margin="10,10,10,10"/>
+            <Button Text="Rating by Loc." Grid.Column="1" Clicked="OnMainPage2Clicked"
+                    Margin="10,10,10,10"/>
+        </Grid>
+
+        <StackLayout x:Name="WelcomeMessage">
+            <Label Text="Welcome to NearbyInfo."
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,100,0,30"/>
+
+            <Label Text="- To calculate the average Google Score for your area, click on Av. Rating and enter your coordinates."
+                   FontSize="20"
+                   HorizontalOptions="Start"
+                   HorizontalTextAlignment="Start"
+                   LineBreakMode="WordWrap"
+                   Margin="10,0,0,10"/>
+
+            <Label Text="- To retrieve location information for your area, click on Rating by Loc. and enter your coordinates."
+                   FontSize="20"
+                   HorizontalOptions="Start"
+                   HorizontalTextAlignment="Start"
+                   LineBreakMode="WordWrap"
+                   Margin="10,0,0,10" />
+        </StackLayout>
+        <ContentPresenter x:Name="TabContent" VerticalOptions="FillAndExpand" />
+    </StackLayout>
+</ContentPage>
+

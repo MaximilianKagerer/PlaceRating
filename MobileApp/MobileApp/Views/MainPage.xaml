@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobileApp.Views.MainPage"
+             Title="Check Average Rating">
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Check Av Ratings"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,20,0,10"/>
+        <Label Text="Latitude" />
+        <Entry Text="{Binding Latitude}" Placeholder="Enter Latitude" />
+
+        <Label Text="Longitude" />
+        <Entry Text="{Binding Longitude}"  Placeholder="Enter Longitude" />
+
+        <Label Text="Longitude" />
+        <Entry Text="{Binding Radius}"  Placeholder="Enter Radius" />
+
+        <Button Text="Search" Command="{Binding GetNearbyPlaces_Length}" />
+
+        <Label Text="{Binding AverageRating, StringFormat='Avarage Rating in your Area: {0:F2}'}"
+               FontSize="18"
+               TextColor="Black"
+               HorizontalOptions="Center"
+               VerticalOptions="Center" />
+
+        <BoxView HeightRequest="0" VerticalOptions="FillAndExpand" />
+
+        <Button Text="Logout"
+                Command="{Binding LogOutUser}"
+                BackgroundColor="LightGrey"
+                TextColor="Black"
+                HorizontalOptions="Center"
+                WidthRequest="100" />
+        </StackLayout>
+</ContentPage>
+
